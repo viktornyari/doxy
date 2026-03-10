@@ -1,0 +1,169 @@
+/* Design spec: Call control bar – exact token names and values */
+.call-control-bar {
+  --Radius-Radius-16: 16px;
+  --incall-controlbar-base-border: rgba(255, 255, 255, 0.12);
+  --incall-controlbar-base-background: rgba(0, 0, 0, 0.7);
+  --incall-controlbar-cells-default: rgba(255, 255, 255, 0);
+  --incall-controlbar-cells-negative: #d12525;
+
+  display: inline-flex;
+  padding: 8px;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  border-radius: var(--Radius-Radius-16);
+  border: 1px solid var(--incall-controlbar-base-border);
+  background: var(--incall-controlbar-base-background);
+  backdrop-filter: blur(50px);
+}
+
+/* Call control button – equal padding by default; asymmetric only for buttons with caret */
+.call-control-bar__btn {
+  display: flex;
+  height: 48px;
+  padding: 12px;
+  justify-content: center;
+  align-items: center;
+  gap: 2px;
+  border-radius: 8px;
+  background: var(--incall-controlbar-cells-default);
+  border: none;
+  cursor: pointer;
+  color: #fff;
+  transition: background-color 0.2s ease;
+}
+
+/* Camera/Mic only: extra right space for caret (12px 4px 12px 12px) */
+.call-control-bar__btn--with-caret {
+  padding: 12px 4px 12px 12px;
+}
+
+/* Inner wrapper for icon + caret (camera/mic) – gap 2px between icon and caret */
+.call-control-bar__btn-inner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+}
+
+.call-control-bar__icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.call-control-bar__caret {
+  width: 14px;
+  height: 14px;
+  opacity: 0.9;
+  flex-shrink: 0;
+}
+
+.call-control-bar__btn:hover {
+  background: rgba(255, 255, 255, 0.08);
+}
+
+.call-control-bar__btn:focus-visible {
+  outline: 2px solid rgba(255, 255, 255, 0.8);
+  outline-offset: 2px;
+}
+
+.call-control-bar__btn[aria-pressed="true"] {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+/* Hang up – spec: flex, 48×48, padding 12px, gap 8px, aspect-ratio 1/1, radius 8px, #D12525 */
+.call-control-bar__hangup {
+  display: flex;
+  width: 48px;
+  height: 48px;
+  padding: 12px;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  aspect-ratio: 1 / 1;
+  border-radius: 8px;
+  background: var(--incall-controlbar-cells-negative);
+  border: none;
+  cursor: pointer;
+  color: #fff;
+  transition: background-color 0.2s ease;
+}
+
+.call-control-bar__hangup:hover {
+  background: #b01f1f;
+}
+
+.call-control-bar__hangup:focus-visible {
+  outline: 2px solid rgba(255, 255, 255, 0.9);
+  outline-offset: 2px;
+}
+
+/* Options menu */
+.call-control-bar__options-wrap {
+  position: relative;
+}
+
+.call-control-bar__menu {
+  position: absolute;
+  bottom: calc(100% + 8px);
+  left: 0;
+  min-width: 160px;
+  padding: 8px 0;
+  border-radius: 8px;
+  background: rgba(0, 0, 0, 0.85);
+  border: 1px solid var(--incall-controlbar-base-border);
+  backdrop-filter: blur(50px);
+  list-style: none;
+  margin: 0;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+}
+
+.call-control-bar__menu-item {
+  display: block;
+  width: 100%;
+  padding: 10px 16px;
+  border: none;
+  background: none;
+  color: #fff;
+  text-align: left;
+  cursor: pointer;
+  font-size: 14px;
+  transition: background-color 0.15s ease;
+}
+
+.call-control-bar__menu-item:hover,
+.call-control-bar__menu-item:focus-visible {
+  background: rgba(255, 255, 255, 0.1);
+}
+
+.call-control-bar__menu-item:focus-visible {
+  outline: none;
+}
+
+/* Icon sizing – 24px for main icons; caret smaller per design */
+.call-control-bar__btn svg,
+.call-control-bar__hangup svg {
+  width: 24px;
+  height: 24px;
+  flex-shrink: 0;
+}
+
+.call-control-bar__btn .call-control-bar__caret,
+.call-control-bar__caret {
+  width: 14px !important;
+  height: 14px !important;
+}
+
+/* Small (touch): square buttons, uniform padding, no carets – per design spec */
+@media (max-width: 520px) {
+  .call-control-bar__caret {
+    display: none !important;
+  }
+
+  .call-control-bar__btn,
+  .call-control-bar__btn--with-caret {
+    padding: 12px;
+    min-width: 48px;
+  }
+}
